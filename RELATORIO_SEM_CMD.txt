@@ -1,0 +1,9 @@
+HopeBridge — ajuste para não abrir CMD ao usuário final
+
+Alteração aplicada em scripts/build_single_exe.sh:
+- A compilação do aplicativo GTK dentro do payload agora usa a opção -mwindows.
+- O lançador já era compilado com -mwindows e já inicia o PowerShell oculto usando CREATE_NO_WINDOW.
+- Assim, o executável principal e o lançador são gerados como aplicativos gráficos do Windows, sem janelas de console visíveis durante a inicialização normal.
+- O script .bat de criação ainda pode mostrar um terminal durante a compilação no computador do desenvolvedor; isso não faz parte do aplicativo entregue ao usuário.
+
+O executável final não foi compilado nem executado neste ambiente Linux. Gere-o no Windows com MSYS2 UCRT64 executando CRIAR_HOPEBRIDGE_UNICO.bat e teste dist\HopeBridge.exe.

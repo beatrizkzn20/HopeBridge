@@ -1,0 +1,28 @@
+HopeBridge - preparacao para distribuicao em executavel unico
+
+Projeto de origem: work_hopebridge.zip fornecido nesta conversa.
+
+Implementado nesta versao:
+- db_pasta_app() aceita HOPEBRIDGE_DATA_DIR no Windows. Sem essa variavel, conserva o comportamento de desenvolvimento (pasta do executavel).
+- CRIAR_HOPEBRIDGE_UNICO.bat inicia o empacotador no MSYS2 UCRT64.
+- assets/hopebridge.ico foi criado a partir da logo PNG em multiplas resolucoes para o icone do Windows.
+- scripts/hopebridge_icon.rc declara o recurso ICON que e compilado com windres.
+- scripts/build_single_exe.sh recompila a aplicacao, recolhe dependencias DLL dinamicas e plugins de imagem, inclui o banco inicial, a logo e as fotos, e incorpora a logo ao icone do lancador.
+- scripts/launcher_single.c define o lancador Windows que extrai o payload incorporado e inicia a aplicacao.
+- scripts/assemble_single_exe.ps1 anexa o payload ZIP ao executavel-lancador, produzindo dist\HopeBridge.exe.
+- O lancador inicializa os dados de cada usuario em %LOCALAPPDATA%\HopeBridge\data apenas na primeira execucao. Nas execucoes seguintes, nao sobrescreve o banco nem as fotos.
+- O runtime empacotado fica em %LOCALAPPDATA%\HopeBridge\package; o usuario final precisa receber somente o arquivo dist\HopeBridge.exe.
+
+Validacoes feitas nesta rodada de icone:
+- assets/hopebridge.ico verificado com os tamanhos 16, 24, 32, 48, 64, 128 e 256 px.
+- scripts/build_single_exe.sh validado sintaticamente com bash -n.
+- O recurso Windows esta integrado ao processo de compilacao; a compilacao de windres/PE precisa ser executada no MSYS2 UCRT64 do Windows.
+
+Validacoes feitas neste ambiente:
+- 34/34 testes da camada SQLite/regra de negocio passaram ao executar o binario de testes neste host Linux.
+- Banco de demonstracao verificado: 6 ONGs, 3 doadores, 24 doacoes e 12 fotos referenciadas; nenhuma violacao de chave estrangeira.
+- Sintaxe de scripts Bash verificada com bash -n.
+- O codigo C de db.c passou pela verificacao sintatica no compilador C local.
+
+Limitacao importante:
+O arquivo final dist\HopeBridge.exe NAO foi produzido nem executado neste ambiente, pois aqui nao existe o compilador/toolchain do MSYS2 UCRT64 com GTK 3 nem o PowerShell do Windows. Para gera-lo, abra este projeto no computador Windows onde o MSYS2 UCRT64 e o GTK 3 ja funcionam e execute CRIAR_HOPEBRIDGE_UNICO.bat. Depois teste dist\HopeBridge.exe em outro perfil ou computador Windows antes de distribuir.

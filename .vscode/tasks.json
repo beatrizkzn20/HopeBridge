@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "Compilar Projeto Modularizado",
+      "command": "C:\\msys64\\msys2_shell.cmd",
+      "args": [
+        "-ucrt64",
+        "-defterm",
+        "-no-start",
+        "-here",
+        "-c",
+        "gcc -g -Wall main.c src/*.c -o main.exe $(pkg-config --cflags --libs gtk+-3.0 sqlite3) -lm -lbcrypt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Compilar e Executar Testes",
+      "command": "C:\\msys64\\msys2_shell.cmd",
+      "args": [
+        "-ucrt64",
+        "-defterm",
+        "-no-start",
+        "-here",
+        "-c",
+        "gcc -O2 -g -Wall testes/testes.c src/indicadores.c src/validacao.c src/seguranca.c src/db.c -o testes.exe -lsqlite3 -lm -lbcrypt && ./testes.exe | tee evidencias_testes.txt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "test"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+main.exe
+testes.exe
+sistema.db
+sistema.db.antigo.bak
+teste_temp.db*
+fotos/
+relatorios/
+sistema.db.antigo.*.bak
+
+dist/

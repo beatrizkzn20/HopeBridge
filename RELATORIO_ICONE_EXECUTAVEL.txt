@@ -1,0 +1,13 @@
+HopeBridge — atualização do ícone do executável
+
+Alterações: 
+- Gerado assets/hopebridge.ico a partir de assets/hopebridge_logo.png.
+- O arquivo ICO inclui versões 16, 24, 32, 48, 64, 128 e 256 pixels com transparência.
+- Adicionado scripts/hopebridge_icon.rc, que declara o recurso ICON para o Windows.
+- scripts/build_single_exe.sh verifica a existência de windres, compila o recurso e liga o objeto de ícone ao lançador.
+- A imagem PNG da logo permanece incluída no payload para o ícone da janela GTK.
+- Documentação e mensagens do processo de build foram atualizadas.
+
+Validação realizada: arquivo ICO reaberto e tamanhos conferidos com Pillow; script shell verificado com bash -n; ZIP final verificado com unzip -t.
+
+Limitação: este ambiente não possui o toolchain MSYS2 UCRT64/GTK 3 para compilar o executável PE final. Portanto, é necessário executar CRIAR_HOPEBRIDGE_UNICO.bat no Windows e conferir o ícone de dist\HopeBridge.exe no Explorer.
